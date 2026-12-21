@@ -1,4 +1,4 @@
-
+```css
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 :root {
@@ -177,6 +177,7 @@ a {
     place-items: center;
     background: linear-gradient(145deg, #1c3444, #111827);
     box-shadow: 0 0 55px rgba(20,184,166,0.15);
+    flex-shrink: 0;
 }
 
 .profile-placeholder span {
@@ -216,6 +217,22 @@ a {
     background: #101a2c;
 }
 
+.skill-category {
+    margin-bottom: 38px;
+}
+
+.skill-category:last-child {
+    margin-bottom: 0;
+}
+
+.skill-category h3 {
+    font-size: 19px;
+    color: var(--text);
+    margin-bottom: 18px;
+    padding-left: 12px;
+    border-left: 3px solid var(--primary);
+}
+
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -243,6 +260,7 @@ a {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 23px;
+    align-items: stretch;
 }
 
 .project-card {
@@ -251,6 +269,8 @@ a {
     border-radius: 12px;
     overflow: hidden;
     transition: 0.3s;
+    display: flex;
+    flex-direction: column;
 }
 
 .project-card:hover {
@@ -262,12 +282,18 @@ a {
     height: 130px;
     display: grid;
     place-items: center;
-    font-size: 55px;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--primary);
     background: linear-gradient(135deg, #1b3444, #18243b);
 }
 
 .project-info {
     padding: 23px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .project-info h3 {
@@ -300,6 +326,7 @@ a {
     color: var(--primary);
     font-size: 13px;
     font-weight: 600;
+    margin-top: auto;
 }
 
 /* Contact */
@@ -402,7 +429,12 @@ a {
         gap: 12px;
     }
 
+    .skill-category h3 {
+        font-size: 16px;
+    }
+
     .projects-grid {
         grid-template-columns: 1fr;
     }
 }
+```

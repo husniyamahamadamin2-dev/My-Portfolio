@@ -1,4 +1,3 @@
-
 // Mobile Navigation Menu
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -8,27 +7,31 @@ if (menuToggle && navLinks) {
         navLinks.classList.toggle("active");
 
         const isOpen = navLinks.classList.contains("active");
-        menuToggle.textContent = isOpen ? "✕" : "☰";
+
+        menuToggle.textContent = isOpen ? "X" : "Menu";
         menuToggle.setAttribute(
             "aria-label",
             isOpen ? "Close menu" : "Open menu"
         );
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-    // Close mobile menu after clicking a navigation link
     document.querySelectorAll(".nav-links a").forEach(link => {
         link.addEventListener("click", () => {
             navLinks.classList.remove("active");
-            menuToggle.textContent = "☰";
+            menuToggle.textContent = "Menu";
             menuToggle.setAttribute("aria-label", "Open menu");
+            menuToggle.setAttribute("aria-expanded", "false");
         });
     });
 }
 
-// Update footer year and full name automatically
+// Automatically update footer year
 const footer = document.querySelector(".footer p");
 
 if (footer) {
     footer.textContent =
-        `© ${new Date().getFullYear()} Husniya Mohammed. All Rights Reserved.`;
+        "Copyright " +
+        new Date().getFullYear() +
+        " Husniya Mohammed. All Rights Reserved.";
 }
